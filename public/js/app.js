@@ -1,6 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const servicesGrid = document.getElementById("servicesGrid");
-  const productsGrid = document.getElementById("productsGrid");
+  const stoneGalleryGrid = document.getElementById("stoneGalleryGrid");
+  const collectionGrid = document.getElementById("collectionGrid");
   const galleryGrid = document.getElementById("galleryGrid");
   const testimonialsGrid = document.getElementById("testimonialsGrid");
   const serviceSelect = document.getElementById("serviceSelect");
@@ -10,12 +11,18 @@ document.addEventListener("DOMContentLoaded", () => {
   const year = document.getElementById("year");
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
-  const filterButtons = document.querySelectorAll("#productFilters .filter-btn");
+
+  const stoneGalleryFilters = document.querySelectorAll("#stoneGalleryFilters .filter-btn");
+  const collectionFilters = document.querySelectorAll("#collectionFilters .filter-btn");
 
   const lightboxModal = document.getElementById("lightboxModal");
   const lightboxClose = document.getElementById("lightboxClose");
+  const lightboxPrev = document.getElementById("lightboxPrev");
+  const lightboxNext = document.getElementById("lightboxNext");
   const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxBadge = document.getElementById("lightboxBadge");
   const lightboxTitle = document.getElementById("lightboxTitle");
+  const lightboxSub = document.getElementById("lightboxSub");
   const lightboxQuoteBtn = document.getElementById("lightboxQuoteBtn");
 
   if (year) {
@@ -35,6 +42,135 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   }
+
+  // 15 Distinct Professional Marble & Granite Stones (1 unique photo per stone)
+  const STONE_CATALOG = [
+    // Italian Marble (5)
+    {
+      name: "Statuario White Marble",
+      category: "Italian Marble",
+      image: "assets/images/marble/statuario-white-marble.jpg",
+      alt: "Statuario White Marble polished full slab showing bright white background with bold grey veins",
+      description: "Renowned architectural marble favored for grand living halls, feature walls, and statement vanity tops.",
+      colorPattern: "Bright crystalline white base with bold diagonal cool-grey and charcoal veining (indicative; natural slab veining varies)."
+    },
+    {
+      name: "Calacatta Gold Marble",
+      category: "Italian Marble",
+      image: "assets/images/marble/calacatta-gold-marble.jpg",
+      alt: "Calacatta Gold Marble polished slab featuring creamy ivory background and warm gold-taupe veins",
+      description: "Warm luxury marble suited for reception counters, luxury bathrooms, and focal wall cladding.",
+      colorPattern: "Creamy ivory-white ground traversed by broad amber-gold and taupe-grey veins (indicative; natural slab veining varies)."
+    },
+    {
+      name: "Carrara White Marble",
+      category: "Italian Marble",
+      image: "assets/images/marble/carrara-white-marble.jpg",
+      alt: "Carrara White Marble slab with soft white-grey tone and fine feathery silver veins",
+      description: "Classic understated marble widely used for flooring, bathroom surfaces, and architectural borders.",
+      colorPattern: "Soft cool white-grey tone with delicate, feathery linear silver-grey veining (indicative; natural slab veining varies)."
+    },
+    {
+      name: "Arabescato Marble",
+      category: "Italian Marble",
+      image: "assets/images/marble/arabescato-marble.jpg",
+      alt: "Arabescato Marble polished slab displaying crisp white surface with swirling dark grey reticulated veins",
+      description: "Distinctive patterned marble ideal for bookmatched feature walls, islands, and custom medallions.",
+      colorPattern: "Crisp white canvas with swirling, brecciated dark grey and smoky taupe web patterns (indicative; natural slab veining varies)."
+    },
+    {
+      name: "Botticino Beige Marble",
+      category: "Italian Marble",
+      image: "assets/images/marble/botticino-beige-marble.jpg",
+      alt: "Botticino Beige Marble slab with warm cream-beige surface and delicate hazelnut-tan veins",
+      description: "Warm cream-toned marble suited for spacious villa halls, staircases, and commercial lobbies.",
+      colorPattern: "Warm creamy beige and champagne-ivory base with fine hazelnut-tan and calcite lines (indicative; natural slab veining varies)."
+    },
+
+    // Indian Marble (4)
+    {
+      name: "Makrana White Marble",
+      category: "Indian Marble",
+      image: "assets/images/marble/makrana-white-marble.jpg",
+      alt: "Makrana White Marble polished stone slab with milk-white crystalline surface and gentle wisps",
+      description: "Timeless white crystalline marble appreciated for serene flooring, prayer rooms, and classic interiors.",
+      colorPattern: "Milk-white crystalline surface with subtle, flowing pale-grey and warm ivory wisps (indicative; natural slab veining varies)."
+    },
+    {
+      name: "Rainforest Green Marble",
+      category: "Indian Marble",
+      image: "assets/images/marble/rainforest-green-marble.jpg",
+      alt: "Rainforest Green Marble slab showing deep forest green stone with earthy gold and brown branch veins",
+      description: "Expressive decorative stone often selected for feature walls, vanity tops, and artistic inlays.",
+      colorPattern: "Deep forest and moss-green background crossed by golden-amber and rust-brown branch veins (indicative; natural slab veining varies)."
+    },
+    {
+      name: "Fantasy Brown Marble",
+      category: "Indian Marble",
+      image: "assets/images/marble/fantasy-brown-marble.jpg",
+      alt: "Fantasy Brown Marble polished slab featuring flowing waves of taupe, pewter grey, and cream",
+      description: "Fluid wave-patterned stone popular for modern countertops, island tables, and wall panels.",
+      colorPattern: "Undulating bands of soft taupe-brown, pewter grey, creamy ivory, and muted sage (indicative; natural slab veining varies)."
+    },
+    {
+      name: "Indian Green Marble",
+      category: "Indian Marble",
+      image: "assets/images/marble/indian-green-marble.jpg",
+      alt: "Indian Green Marble polished slab with rich serpentine emerald green color and fine jade veins",
+      description: "Rich emerald-toned marble widely used for traditional borders, medallions, staircases, and flooring.",
+      colorPattern: "Deep serpentine emerald-green base interlaced with dark forest and pale-jade veining (indicative; natural slab veining varies)."
+    },
+
+    // Granite (6)
+    {
+      name: "Black Galaxy Granite",
+      category: "Granite",
+      image: "assets/images/granite/black-galaxy-granite.jpg",
+      alt: "Black Galaxy Granite polished stone showing deep black surface speckled with golden-bronze flecks",
+      description: "Iconic dark granite heavily favored for modern kitchen countertops, islands, and commercial surfaces.",
+      colorPattern: "Deep jet-black background uniformly speckled with metallic golden-bronze flecks (indicative; natural grain varies)."
+    },
+    {
+      name: "Absolute Black Granite",
+      category: "Granite",
+      image: "assets/images/granite/absolute-black-granite.jpg",
+      alt: "Absolute Black Granite fine-grained uniform deep black natural stone surface",
+      description: "Sleek, uniform dark granite well-suited for minimalist kitchens, exterior facades, and stair treads.",
+      colorPattern: "Dense, uniform deep black fine-grained crystalline texture with minimal variation (indicative; natural grain varies)."
+    },
+    {
+      name: "Kashmir White Granite",
+      category: "Granite",
+      image: "assets/images/granite/kashmir-white-granite.jpg",
+      alt: "Kashmir White Granite natural stone with pale white-grey mineral matrix and dark burgundy flecks",
+      description: "Bright speckled granite suited for light-toned kitchen counters, vanities, and wall cladding.",
+      colorPattern: "Pale white and light grey mineral base dotted with charcoal and deep burgundy flecks (indicative; natural grain varies)."
+    },
+    {
+      name: "Steel Grey Granite",
+      category: "Granite",
+      image: "assets/images/granite/steel-grey-granite.jpg",
+      alt: "Steel Grey Granite polished natural stone texture with medium-dark silver grey crystalline grain",
+      description: "Balanced neutral grey granite suited for high-traffic flooring, countertops, and outdoor steps.",
+      colorPattern: "Medium-dark steel and silver-grey interlocking crystalline mineral grain (indicative; natural grain varies)."
+    },
+    {
+      name: "Tan Brown Granite",
+      category: "Granite",
+      image: "assets/images/granite/tan-brown-granite.jpg",
+      alt: "Tan Brown Granite porphyritic stone showing warm copper-brown feldspar crystals on dark base",
+      description: "Durable warm-toned granite frequently chosen for kitchen counters, staircases, and exterior work.",
+      colorPattern: "Dark charcoal-black matrix studded with warm copper-brown and chestnut crystal clusters (indicative; natural grain varies)."
+    },
+    {
+      name: "Alaska White Granite",
+      category: "Granite",
+      image: "assets/images/granite/alaska-white-granite.jpg",
+      alt: "Alaska White Granite natural stone displaying frosty white and silver crystals with dark charcoal flecks",
+      description: "High-contrast light granite prized for bright kitchen islands, tabletops, and contemporary interiors.",
+      colorPattern: "Frosty white and silver-grey quartz blend contrasted by dark charcoal mineral clusters (indicative; natural grain varies)."
+    }
+  ];
 
   // Genuine Default Seed Data (mirrors server.js so static GitHub Pages works seamlessly)
   const FALLBACK_SERVICES = [
@@ -78,8 +214,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const FALLBACK_GALLERY = [
     { title: "Indoor Marble Showroom", image: "assets/img1.jpg" },
-    { title: "Al Bidoor Marble Exterior & Kitchen Slabs", image: "assets/img2.jpg" },
-    { title: "Waterjet Medallion & Luxury Flooring", image: "assets/img3.jpg" },
+    { title: "Granite Countertop Fabrication", image: "assets/img2.jpg" },
+    { title: "Waterjet Medallion & Lobby Flooring", image: "assets/img3.jpg" },
     { title: "Company Building & Workshop", image: "assets/img4.jpg" }
   ];
 
@@ -104,56 +240,143 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   ];
 
-  const MARBLE_PRODUCTS = [
-    {
-      title: "Italian Statuario & Carrara Slabs",
-      category: "Marble",
-      specs: "18mm / 20mm • Bookmatched Mirror Polish",
-      description: "Refined crystalline white marble with dramatic grey and champagne-gold veining for living halls and feature walls.",
-      image: "assets/gallery-1.jpg",
-      service: "Marble Cutting"
-    },
-    {
-      title: "Bookmatched Feature Wall Slabs",
-      category: "Marble",
-      specs: "Custom Architectural Sizing • High Gloss",
-      description: "Mirrored vein-matched marble panels ideal for luxury hotel lobbies, majlis interiors, and reception desks.",
-      image: "assets/hero-showroom.jpg",
-      service: "Surface Finishing"
-    },
-    {
-      title: "Black Galaxy Granite Countertops",
-      category: "Granite",
-      specs: "20mm Heavy-Duty • Mitered Waterfall Edge",
-      description: "Deep obsidian black granite with sparkling golden mineral flecks, heat and scratch resistant for modern kitchens.",
-      image: "assets/gallery-2.jpg",
-      service: "Granite Cutting"
-    },
-    {
-      title: "Waterjet CNC Floor Medallions",
-      category: "Bespoke",
-      specs: "Millimeter CNC Precision • Custom Patterns",
-      description: "Intricate circular and geometric stone inlays combining beige, emerald, and black marble for grand entrances.",
-      image: "assets/gallery-3.jpg",
-      service: "Waterjet Cutting"
-    },
-    {
-      title: "Omani & Botticino Beige Marble",
-      category: "Marble",
-      specs: "Honed / Polished • 10+ Edge Profiles",
-      description: "Warm travertine-beige and ivory slabs custom cut for villas, staircases, exterior facades, and commercial flooring.",
-      image: "assets/gallery-4.jpg",
-      service: "Edge Profiling"
-    },
-    {
-      title: "Custom Staircases, Vanities & Borders",
-      category: "Bespoke",
-      specs: "Bullnose / Beveled / Ogee Edges",
-      description: "Tailored stone fabrication for bathroom vanity counters, non-slip stair treads, and geometric floor borders.",
-      image: "assets/img1.jpg",
-      service: "Marble Cutting"
-    }
-  ];
+  // Lightbox State
+  let lightboxItems = [];
+  let lightboxIndex = 0;
+
+  function renderStoneGallery(filter = "all") {
+    if (!stoneGalleryGrid) return;
+    stoneGalleryGrid.innerHTML = "";
+
+    const filtered =
+      filter === "all"
+        ? STONE_CATALOG
+        : STONE_CATALOG.filter(s => s.category === filter);
+
+    filtered.forEach((stone, idx) => {
+      const card = document.createElement("div");
+      card.className = "stone-card reveal";
+
+      let catClass = "";
+      if (stone.category === "Indian Marble") catClass = "cat-indian";
+      if (stone.category === "Granite") catClass = "cat-granite";
+
+      card.innerHTML = `
+        <div class="stone-photo-wrap">
+          <img src="${escapeHtml(stone.image)}" alt="${escapeHtml(stone.alt)}" loading="lazy">
+          <span class="stone-cat-badge ${catClass}">${escapeHtml(stone.category)}</span>
+          <div class="stone-zoom-overlay">
+            <span class="stone-zoom-pill">🔍 Click to Zoom</span>
+          </div>
+        </div>
+        <div class="stone-card-footer">
+          <h3>${escapeHtml(stone.name)}</h3>
+          <span class="stone-card-arrow">→</span>
+        </div>
+      `;
+
+      card.addEventListener("click", () => {
+        openLightboxList(
+          filtered.map(s => ({
+            image: s.image,
+            title: s.name,
+            category: s.category,
+            subtitle: s.colorPattern,
+            service: s.category === "Granite" ? "Granite Cutting" : "Marble Cutting"
+          })),
+          idx
+        );
+      });
+
+      stoneGalleryGrid.appendChild(card);
+    });
+
+    observeReveals();
+  }
+
+  function renderStoneCollection(filter = "all") {
+    if (!collectionGrid) return;
+    collectionGrid.innerHTML = "";
+
+    const filtered =
+      filter === "all"
+        ? STONE_CATALOG
+        : STONE_CATALOG.filter(s => s.category === filter);
+
+    filtered.forEach((stone, idx) => {
+      const card = document.createElement("div");
+      card.className = "collection-card reveal";
+      const serviceName = stone.category === "Granite" ? "Granite Cutting" : "Marble Cutting";
+      const waText = encodeURIComponent(
+        `Hello Al Bidoor Marble Company, I would like to enquire about ${stone.name} (${stone.category}).`
+      );
+
+      card.innerHTML = `
+        <div class="collection-img-box">
+          <img src="${escapeHtml(stone.image)}" alt="${escapeHtml(stone.alt)}" loading="lazy">
+        </div>
+        <div class="collection-body">
+          <span class="collection-cat-pill">${escapeHtml(stone.category)}</span>
+          <h3>${escapeHtml(stone.name)}</h3>
+          <p class="collection-desc">${escapeHtml(stone.description)}</p>
+          <div class="collection-appearance">
+            <strong>Natural Color &amp; Pattern (Indicative)</strong>
+            <span>${escapeHtml(stone.colorPattern)}</span>
+          </div>
+          <div class="collection-actions">
+            <a href="#contact" class="btn-col-enquire">Enquire Now</a>
+            <a href="https://wa.me/96896272666?text=${waText}" class="btn-col-wa" target="_blank" rel="noopener">💬 WhatsApp</a>
+          </div>
+        </div>
+      `;
+
+      const imgBox = card.querySelector(".collection-img-box");
+      if (imgBox) {
+        imgBox.addEventListener("click", () => {
+          openLightboxList(
+            filtered.map(s => ({
+              image: s.image,
+              title: s.name,
+              category: s.category,
+              subtitle: s.colorPattern,
+              service: s.category === "Granite" ? "Granite Cutting" : "Marble Cutting"
+            })),
+            idx
+          );
+        });
+      }
+
+      const enquireBtn = card.querySelector(".btn-col-enquire");
+      if (enquireBtn) {
+        enquireBtn.addEventListener("click", () => {
+          prefillEnquiry(
+            serviceName,
+            `Enquiry for ${stone.name} (${stone.category}). Please share available options and consultation details.`
+          );
+        });
+      }
+
+      collectionGrid.appendChild(card);
+    });
+
+    observeReveals();
+  }
+
+  stoneGalleryFilters.forEach(btn => {
+    btn.addEventListener("click", () => {
+      stoneGalleryFilters.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderStoneGallery(btn.getAttribute("data-filter") || "all");
+    });
+  });
+
+  collectionFilters.forEach(btn => {
+    btn.addEventListener("click", () => {
+      collectionFilters.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderStoneCollection(btn.getAttribute("data-filter") || "all");
+    });
+  });
 
   async function loadWebsiteData() {
     try {
@@ -220,60 +443,6 @@ document.addEventListener("DOMContentLoaded", () => {
     observeReveals();
   }
 
-  function loadProducts(filter = "all") {
-    if (!productsGrid) return;
-    productsGrid.innerHTML = "";
-
-    const items =
-      filter === "all"
-        ? MARBLE_PRODUCTS
-        : MARBLE_PRODUCTS.filter(p => p.category.toLowerCase() === filter.toLowerCase());
-
-    items.forEach(item => {
-      const card = document.createElement("div");
-      card.className = "product-card reveal";
-
-      const waText = encodeURIComponent(
-        `Hello Al Bidoor Marble Company, I would like a quote for: ${item.title} (${item.specs}).`
-      );
-
-      card.innerHTML = `
-        <div class="product-img">
-          <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy">
-          <span class="product-badge">${escapeHtml(item.category)}</span>
-        </div>
-        <div class="product-body">
-          <h3>${escapeHtml(item.title)}</h3>
-          <div class="product-specs">${escapeHtml(item.specs)}</div>
-          <p>${escapeHtml(item.description)}</p>
-          <div class="product-actions">
-            <a href="#contact" class="btn-prod-quote">Request Quote</a>
-            <a href="https://wa.me/96896272666?text=${waText}" class="btn-prod-wa" target="_blank" rel="noopener">💬 WhatsApp</a>
-          </div>
-        </div>
-      `;
-
-      const quoteBtn = card.querySelector(".btn-prod-quote");
-      if (quoteBtn) {
-        quoteBtn.addEventListener("click", () => {
-          prefillEnquiry(item.service, `Interested in ${item.title} (${item.specs}). Please share pricing and availability.`);
-        });
-      }
-
-      productsGrid.appendChild(card);
-    });
-
-    observeReveals();
-  }
-
-  filterButtons.forEach(btn => {
-    btn.addEventListener("click", () => {
-      filterButtons.forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      loadProducts(btn.getAttribute("data-filter") || "all");
-    });
-  });
-
   function normalizeImagePath(imgPath) {
     if (!imgPath) return "assets/img1.jpg";
     return String(imgPath).replace(/^\//, "");
@@ -283,21 +452,27 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!galleryGrid) return;
     galleryGrid.innerHTML = "";
 
-    gallery.forEach(item => {
+    const normalized = gallery.map(item => ({
+      image: normalizeImagePath(item.image),
+      title: item.title || "Al Bidoor Marble Showroom",
+      category: "Showroom & Workshop",
+      subtitle: "Al Bidoor Marble Company — Sinaw, Ash Sharqiyah, Oman",
+      service: ""
+    }));
+
+    normalized.forEach((item, idx) => {
       const card = document.createElement("div");
       card.className = "gallery-card reveal";
-      const src = normalizeImagePath(item.image);
-      const title = item.title || "Al Bidoor Marble Project";
 
       card.innerHTML = `
-        <img src="${escapeHtml(src)}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.src='assets/img1.jpg'">
+        <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" onerror="this.src='assets/img1.jpg'">
         <div class="gallery-caption">
-          <strong>${escapeHtml(title)}</strong>
+          <strong>${escapeHtml(item.title)}</strong>
           <span>View Preview ↗</span>
         </div>
       `;
 
-      card.addEventListener("click", () => openLightbox(src, title));
+      card.addEventListener("click", () => openLightboxList(normalized, idx));
       galleryGrid.appendChild(card);
     });
 
@@ -339,17 +514,45 @@ document.addEventListener("DOMContentLoaded", () => {
     observeReveals();
   }
 
-  function openLightbox(src, title) {
-    if (!lightboxModal) return;
-    lightboxImg.src = src;
-    lightboxTitle.textContent = title;
+  function openLightboxList(items, index) {
+    if (!lightboxModal || !items.length) return;
+    lightboxItems = items;
+    lightboxIndex = index;
+    updateLightboxView();
+    lightboxModal.classList.remove("hidden");
+  }
+
+  function updateLightboxView() {
+    const item = lightboxItems[lightboxIndex];
+    if (!item) return;
+
+    lightboxImg.src = item.image;
+    lightboxImg.alt = item.title;
+    lightboxTitle.textContent = item.title;
+
+    if (item.category) {
+      lightboxBadge.textContent = item.category;
+      lightboxBadge.classList.remove("hidden");
+    } else {
+      lightboxBadge.classList.add("hidden");
+    }
+
+    if (lightboxSub) {
+      lightboxSub.textContent = item.subtitle || "";
+    }
+
+    if (lightboxPrev && lightboxNext) {
+      const multi = lightboxItems.length > 1;
+      lightboxPrev.classList.toggle("hidden", !multi);
+      lightboxNext.classList.toggle("hidden", !multi);
+    }
+
     if (lightboxQuoteBtn) {
       lightboxQuoteBtn.onclick = () => {
         closeLightbox();
-        prefillEnquiry("", `I am interested in a project similar to: ${title}.`);
+        prefillEnquiry(item.service || "", `I would like to enquire about: ${item.title}.`);
       };
     }
-    lightboxModal.classList.remove("hidden");
   }
 
   function closeLightbox() {
@@ -357,11 +560,31 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+  if (lightboxPrev) {
+    lightboxPrev.addEventListener("click", () => {
+      if (!lightboxItems.length) return;
+      lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length;
+      updateLightboxView();
+    });
+  }
+  if (lightboxNext) {
+    lightboxNext.addEventListener("click", () => {
+      if (!lightboxItems.length) return;
+      lightboxIndex = (lightboxIndex + 1) % lightboxItems.length;
+      updateLightboxView();
+    });
+  }
   if (lightboxModal) {
     lightboxModal.addEventListener("click", e => {
       if (e.target === lightboxModal) closeLightbox();
     });
   }
+  document.addEventListener("keydown", e => {
+    if (!lightboxModal || lightboxModal.classList.contains("hidden")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft" && lightboxPrev) lightboxPrev.click();
+    if (e.key === "ArrowRight" && lightboxNext) lightboxNext.click();
+  });
 
   function prefillEnquiry(service, message) {
     if (service && serviceSelect) {
@@ -461,7 +684,8 @@ document.addEventListener("DOMContentLoaded", () => {
       .replaceAll("'", "&#039;");
   }
 
-  loadProducts("all");
+  renderStoneGallery("all");
+  renderStoneCollection("all");
   loadWebsiteData();
   observeReveals();
 });
