@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 15 Distinct Professional Marble & Granite Stones (1 unique photo per stone)
+  // 14 Distinct Professional Marble & Granite Stones (1 unique photo per stone)
   const STONE_CATALOG = [
     // Italian Marble (5)
     {
@@ -112,14 +112,6 @@ document.addEventListener("DOMContentLoaded", () => {
       description: "Fluid wave-patterned stone popular for modern countertops, island tables, and wall panels.",
       colorPattern: "Undulating bands of soft taupe-brown, pewter grey, creamy ivory, and muted sage (indicative; natural slab veining varies)."
     },
-    {
-      name: "Indian Green Marble",
-      category: "Indian Marble",
-      image: "assets/images/marble/indian-green-marble.jpg",
-      alt: "Indian Green Marble polished slab with rich serpentine emerald green color and fine jade veins",
-      description: "Rich emerald-toned marble widely used for traditional borders, medallions, staircases, and flooring.",
-      colorPattern: "Deep serpentine emerald-green base interlaced with dark forest and pale-jade veining (indicative; natural slab veining varies)."
-    },
 
     // Granite (6)
     {
@@ -163,11 +155,11 @@ document.addEventListener("DOMContentLoaded", () => {
       colorPattern: "Dark charcoal-black matrix studded with warm copper-brown and chestnut crystal clusters (indicative; natural grain varies)."
     },
     {
-      name: "Alaska White Granite",
+      name: "P White Granite",
       category: "Granite",
-      image: "assets/images/granite/alaska-white-granite.jpg",
-      alt: "Alaska White Granite natural stone displaying frosty white and silver crystals with dark charcoal flecks",
-      description: "High-contrast light granite prized for bright kitchen islands, tabletops, and contemporary interiors.",
+      image: "assets/images/granite/p-white-granite.jpg",
+      alt: "P White Granite natural stone displaying frosty white and silver crystals with dark charcoal flecks",
+      description: "Clean, bright light-toned granite prized for flooring, countertops, staircases, and contemporary interiors.",
       colorPattern: "Frosty white and silver-grey quartz blend contrasted by dark charcoal mineral clusters (indicative; natural grain varies)."
     }
   ];
