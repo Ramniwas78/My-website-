@@ -19,7 +19,7 @@ async function login() {
   errorBox.textContent = "Logging in...";
 
   try {
-    const response = await fetch("/api/admin/login", {
+    const response = await fetch("api/admin/login", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -29,6 +29,11 @@ async function login() {
         password
       })
     });
+
+    const ct = response.headers.get("content-type") || "";
+    if (!ct.includes("application/json")) {
+      throw new Error("Admin backend requires Node.js server (npm start). Static GitHub Pages cannot run SQLite.");
+    }
 
     const data = await response.json();
 
@@ -41,11 +46,9 @@ async function login() {
 
     showApp();
     show("enquiries");
-
   } catch (error) {
     console.error(error);
-    errorBox.textContent =
-      error.message || "Server connection failed.";
+    errorBox.textContent = error.message || "Server connection failed.";
   }
 }
 
@@ -63,7 +66,8 @@ function logout() {
 }
 
 async function api(url, options = {}) {
-  const response = await fetch(url, {
+  const cleanUrl = url.replace(/^\//, "");
+  const response = await fetch(cleanUrl, {
     ...options,
     headers: {
       ...headers(),
@@ -74,6 +78,11 @@ async function api(url, options = {}) {
   if (response.status === 401) {
     logout();
     throw new Error("Session expired. Please login again.");
+  }
+
+  const ct = response.headers.get("content-type") || "";
+  if (!ct.includes("application/json")) {
+    throw new Error("Admin backend requires Node.js server (npm start).");
   }
 
   const data = await response.json();
@@ -89,34 +98,18 @@ async function show(section) {
   content.innerHTML = "<p>Loading...</p>";
 
   try {
-    if (section === "enquiries") {
-      await showEnquiries();
-    }
-
-    if (section === "services") {
-      await showServices();
-    }
-
-    if (section === "gallery") {
-      await showGallery();
-    }
-
-    if (section === "testimonials") {
-      await showTestimonials();
-    }
-
-    if (section === "password") {
-      showPassword();
-    }
-
+    if (section === "enquiries") await showEnquiries();
+    if (section === "services") await showServices();
+    if (section === "gallery") await showGallery();
+    if (section === "testimonials") await showTestimonials();
+    if (section === "password") showPassword();
   } catch (error) {
-    content.innerHTML =
-      `<p style="color:red;">${escapeHtml(error.message)}</p>`;
+    content.innerHTML = `<p style="color:red;">${escapeHtml(error.message)}</p>`;
   }
 }
 
 async function showEnquiries() {
-  const enquiries = await api("/api/admin/enquiries");
+  const enquiries = await api("api/admin/enquiries");
 
   let html = `
     <h1>Customer Enquiries</h1>
@@ -137,11 +130,7 @@ async function showEnquiries() {
   `;
 
   if (enquiries.length === 0) {
-    html += `
-      <tr>
-        <td colspan="7">No enquiries yet.</td>
-      </tr>
-    `;
+    html += `<tr><td colspan="7">No enquiries yet.</td></tr>`;
   }
 
   enquiries.forEach(item => {
@@ -154,44 +143,31 @@ async function showEnquiries() {
         <td>${escapeHtml(item.message)}</td>
         <td>${escapeHtml(item.status)}</td>
         <td>
-          <button onclick="deleteEnquiry(${item.id})">
-            Delete
-          </button>
+          <button onclick="deleteEnquiry(${item.id})">Delete</button>
         </td>
       </tr>
     `;
   });
 
-  html += `
-      </tbody>
-    </table>
-    </div>
-  `;
-
+  html += `</tbody></table></div>`;
   content.innerHTML = html;
 }
 
 async function deleteEnquiry(id) {
   if (!confirm("Delete this enquiry?")) return;
-
   try {
-    await api("/api/admin/enquiries/" + id, {
-      method: "DELETE"
-    });
-
+    await api("api/admin/enquiries/" + id, { method: "DELETE" });
     show("enquiries");
-
   } catch (error) {
     alert(error.message);
   }
 }
 
 async function showServices() {
-  const services = await api("/api/admin/services");
+  const services = await api("api/admin/services");
 
   let html = `
     <h1>Services</h1>
-
     <div class="admin-form">
       <input id="serviceTitle" placeholder="Service title">
       <input id="serviceDescription" placeholder="Description">
@@ -199,7 +175,6 @@ async function showServices() {
       <input id="serviceTags" placeholder="Tags">
       <button onclick="addService()">Add Service</button>
     </div>
-
     <div class="items">
   `;
 
@@ -208,40 +183,28 @@ async function showServices() {
       <div class="item">
         <h3>${escapeHtml(item.icon || "")} ${escapeHtml(item.title)}</h3>
         <p>${escapeHtml(item.description)}</p>
-        <small>${escapeHtml(item.tags || "")}</small>
-        <br>
-        <button onclick="deleteService(${item.id})">
-          Delete
-        </button>
+        <small>${escapeHtml(item.tags || "")}</small><br>
+        <button style="margin-top:10px;" onclick="deleteService(${item.id})">Delete</button>
       </div>
     `;
   });
 
   html += "</div>";
-
   content.innerHTML = html;
 }
 
 async function addService() {
   const title = document.getElementById("serviceTitle").value;
-  const description =
-    document.getElementById("serviceDescription").value;
+  const description = document.getElementById("serviceDescription").value;
   const icon = document.getElementById("serviceIcon").value;
   const tags = document.getElementById("serviceTags").value;
 
   try {
-    await api("/api/admin/services", {
+    await api("api/admin/services", {
       method: "POST",
-      body: JSON.stringify({
-        title,
-        description,
-        icon,
-        tags
-      })
+      body: JSON.stringify({ title, description, icon, tags })
     });
-
     show("services");
-
   } catch (error) {
     alert(error.message);
   }
@@ -249,47 +212,36 @@ async function addService() {
 
 async function deleteService(id) {
   if (!confirm("Delete this service?")) return;
-
-  await api("/api/admin/services/" + id, {
-    method: "DELETE"
-  });
-
+  await api("api/admin/services/" + id, { method: "DELETE" });
   show("services");
 }
 
 async function showGallery() {
-  const gallery = await api("/api/admin/gallery");
+  const gallery = await api("api/admin/gallery");
 
   let html = `
     <h1>Gallery</h1>
-
     <div class="admin-form">
       <input id="galleryTitle" placeholder="Image title">
-      <input id="galleryImage" placeholder="/assets/image.jpg">
+      <input id="galleryImage" placeholder="assets/img1.jpg">
       <button onclick="addGallery()">Add Image</button>
     </div>
-
     <div class="items">
   `;
 
   gallery.forEach(item => {
+    const imgSrc = String(item.image || "").replace(/^\//, "");
     html += `
       <div class="item">
         <h3>${escapeHtml(item.title)}</h3>
-        <img
-          src="${escapeAttribute(item.image)}"
-          style="max-width:250px;border-radius:8px;"
-        >
+        <img src="${escapeAttribute(imgSrc)}" style="max-width:250px;border-radius:8px;">
         <br>
-        <button onclick="deleteGallery(${item.id})">
-          Delete
-        </button>
+        <button onclick="deleteGallery(${item.id})">Delete</button>
       </div>
     `;
   });
 
   html += "</div>";
-
   content.innerHTML = html;
 }
 
@@ -298,16 +250,11 @@ async function addGallery() {
   const image = document.getElementById("galleryImage").value;
 
   try {
-    await api("/api/admin/gallery", {
+    await api("api/admin/gallery", {
       method: "POST",
-      body: JSON.stringify({
-        title,
-        image
-      })
+      body: JSON.stringify({ title, image })
     });
-
     show("gallery");
-
   } catch (error) {
     alert(error.message);
   }
@@ -315,20 +262,15 @@ async function addGallery() {
 
 async function deleteGallery(id) {
   if (!confirm("Delete this image?")) return;
-
-  await api("/api/admin/gallery/" + id, {
-    method: "DELETE"
-  });
-
+  await api("api/admin/gallery/" + id, { method: "DELETE" });
   show("gallery");
 }
 
 async function showTestimonials() {
-  const testimonials = await api("/api/admin/testimonials");
+  const testimonials = await api("api/admin/testimonials");
 
   let html = `
     <h1>Testimonials</h1>
-
     <div class="admin-form">
       <input id="testName" placeholder="Name">
       <input id="testRole" placeholder="Role">
@@ -336,7 +278,6 @@ async function showTestimonials() {
       <textarea id="testText" placeholder="Testimonial"></textarea>
       <button onclick="addTestimonial()">Add Testimonial</button>
     </div>
-
     <div class="items">
   `;
 
@@ -346,15 +287,12 @@ async function showTestimonials() {
         <h3>${escapeHtml(item.name)}</h3>
         <small>${escapeHtml(item.role || "")}</small>
         <p>${escapeHtml(item.text)}</p>
-        <button onclick="deleteTestimonial(${item.id})">
-          Delete
-        </button>
+        <button onclick="deleteTestimonial(${item.id})">Delete</button>
       </div>
     `;
   });
 
   html += "</div>";
-
   content.innerHTML = html;
 }
 
@@ -365,18 +303,11 @@ async function addTestimonial() {
   const text = document.getElementById("testText").value;
 
   try {
-    await api("/api/admin/testimonials", {
+    await api("api/admin/testimonials", {
       method: "POST",
-      body: JSON.stringify({
-        name,
-        role,
-        initials,
-        text
-      })
+      body: JSON.stringify({ name, role, initials, text })
     });
-
     show("testimonials");
-
   } catch (error) {
     alert(error.message);
   }
@@ -384,90 +315,51 @@ async function addTestimonial() {
 
 async function deleteTestimonial(id) {
   if (!confirm("Delete this testimonial?")) return;
-
-  await api("/api/admin/testimonials/" + id, {
-    method: "DELETE"
-  });
-
+  await api("api/admin/testimonials/" + id, { method: "DELETE" });
   show("testimonials");
 }
 
 function showPassword() {
   content.innerHTML = `
     <h1>Change Password</h1>
-
     <div class="admin-form">
-      <input
-        id="currentPassword"
-        type="password"
-        placeholder="Current Password"
-      >
-
-      <input
-        id="newPassword"
-        type="password"
-        placeholder="New Password"
-      >
-
-      <input
-        id="confirmPassword"
-        type="password"
-        placeholder="Confirm New Password"
-      >
-
-      <button onclick="changePassword()">
-        Change Password
-      </button>
-
+      <input id="currentPassword" type="password" placeholder="Current Password">
+      <input id="newPassword" type="password" placeholder="New Password">
+      <input id="confirmPassword" type="password" placeholder="Confirm New Password">
+      <button onclick="changePassword()">Change Password</button>
       <p id="passwordMessage"></p>
     </div>
   `;
 }
 
 async function changePassword() {
-  const currentPassword =
-    document.getElementById("currentPassword").value;
-
-  const newPassword =
-    document.getElementById("newPassword").value;
-
-  const confirmPassword =
-    document.getElementById("confirmPassword").value;
-
-  const messageBox =
-    document.getElementById("passwordMessage");
+  const currentPassword = document.getElementById("currentPassword").value;
+  const newPassword = document.getElementById("newPassword").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
+  const messageBox = document.getElementById("passwordMessage");
 
   if (!currentPassword || !newPassword || !confirmPassword) {
     messageBox.textContent = "Please fill all fields.";
     return;
   }
-
   if (newPassword !== confirmPassword) {
     messageBox.textContent = "New passwords do not match.";
     return;
   }
-
   if (newPassword.length < 8) {
-    messageBox.textContent =
-      "New password must be at least 8 characters.";
+    messageBox.textContent = "New password must be at least 8 characters.";
     return;
   }
 
   try {
-    const data = await api("/api/admin/change-password", {
+    const data = await api("api/admin/change-password", {
       method: "POST",
-      body: JSON.stringify({
-        currentPassword,
-        newPassword
-      })
+      body: JSON.stringify({ currentPassword, newPassword })
     });
-
     messageBox.textContent = data.message;
-
     document.getElementById("currentPassword").value = "";
     document.getElementById("newPassword").value = "";
     document.getElementById("confirmPassword").value = "";
-
   } catch (error) {
     messageBox.textContent = error.message;
   }

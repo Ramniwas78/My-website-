@@ -1,16 +1,17 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Admin Panel - Al Bidoor Marble</title>
-<link rel="stylesheet" href="/css/admin.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin Panel - Al Bidoor Marble</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/admin.css">
 </head>
-
 <body>
 
 <div id="login" class="login">
   <div class="box">
+    <img src="assets/logo.svg" alt="Al Bidoor Marble Logo" style="height:44px;margin:0 auto 14px;display:block;">
     <h1>Al Bidoor Admin</h1>
 
     <input id="u" placeholder="Username" value="admin">
@@ -34,37 +35,17 @@
 <div id="app" class="hidden">
 
   <aside>
-
     <h2>Al Bidoor</h2>
 
-    <button onclick="show('enquiries')">
-      Enquiries
-    </button>
+    <button onclick="show('enquiries')">Enquiries</button>
+    <button onclick="show('services')">Services</button>
+    <button onclick="show('gallery')">Gallery</button>
+    <button onclick="show('testimonials')">Testimonials</button>
+    <button onclick="show('password')">Change Password</button>
 
-    <button onclick="show('services')">
-      Services
-    </button>
+    <a href="index.html" target="_blank">View Website</a>
 
-    <button onclick="show('gallery')">
-      Gallery
-    </button>
-
-    <button onclick="show('testimonials')">
-      Testimonials
-    </button>
-
-    <button onclick="show('password')">
-      Change Password
-    </button>
-
-    <a href="/" target="_blank">
-      View Website
-    </a>
-
-    <button onclick="logout()">
-      Logout
-    </button>
-
+    <button onclick="logout()">Logout</button>
   </aside>
 
   <main>
@@ -73,7 +54,7 @@
 
 </div>
 
-<script src="/js/admin.js"></script>
+<script src="js/admin.js"></script>
 
 </body>
 </html>

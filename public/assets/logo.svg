@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 76" width="360" height="76">
+  <defs>
+    <linearGradient id="goldMain" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0c2"/>
+      <stop offset="35%" stop-color="#e2be68"/>
+      <stop offset="70%" stop-color="#b8924a"/>
+      <stop offset="100%" stop-color="#7d5c20"/>
+    </linearGradient>
+    <linearGradient id="goldSoft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f7df9c" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#8c6a2e" stop-opacity="0.08"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Luxury Hexagonal Crest -->
+  <g transform="translate(8, 8)">
+    <polygon points="30,2 56,16 56,44 30,58 4,44 4,16" fill="url(#goldSoft)" stroke="url(#goldMain)" stroke-width="2.2"/>
+    <polygon points="30,8 49,19 49,41 30,52 11,41 11,19" fill="none" stroke="url(#goldMain)" stroke-width="1" opacity="0.55"/>
+    <!-- Faceted Marble Diamond Cut -->
+    <polygon points="30,11 45,23 38,45 22,45 15,23" fill="none" stroke="url(#goldMain)" stroke-width="2"/>
+    <polyline points="15,23 30,30 45,23" fill="none" stroke="url(#goldMain)" stroke-width="1.5"/>
+    <line x1="30" y1="11" x2="30" y2="45" stroke="url(#goldMain)" stroke-width="1.5"/>
+    <line x1="22" y1="45" x2="30" y2="30" stroke="url(#goldMain)" stroke-width="1.2" opacity="0.7"/>
+    <line x1="38" y1="45" x2="30" y2="30" stroke="url(#goldMain)" stroke-width="1.2" opacity="0.7"/>
+  </g>
+
+  <!-- Brand Wordmark -->
+  <text x="78" y="34" font-family="'Cinzel', Georgia, 'Times New Roman', serif" font-size="23" font-weight="700" fill="url(#goldMain)" letter-spacing="3">AL BIDOOR</text>
+  <line x1="78" y1="41" x2="295" y2="41" stroke="url(#goldMain)" stroke-width="0.8" opacity="0.45"/>
+  <text x="79" y="56" font-family="'Outfit', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#d8cbb8" letter-spacing="4">MARBLE &amp; GRANITE CO.</text>
+</svg>

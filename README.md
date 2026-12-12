@@ -1,30 +1,31 @@
 # Al Bidoor Marble — Full-Stack Website
 
-This project converts the supplied Arabic static site into an English full-stack website with:
-- English frontend
-- Node.js + Express backend
-- SQLite database
-- Contact/enquiry form stored in the database
-- JWT-protected admin panel
-- Admin CRUD for Services, Gallery and Testimonials
-- Enquiry management
-- Image upload endpoint
-- Responsive design
+Official website for **Al Bidoor Marble Company** (Sinaw, Ash Sharqiyah, Sultanate of Oman) featuring:
+- International luxury marble & granite frontend (`public/index.html`, `public/css/style.css`, `public/js/app.js`)
+- White, black, grey, beige, and gold marble-inspired design palette
+- Node.js + Express backend (`server.js`) with SQLite (`data.db`)
+- Contact & WhatsApp enquiry integration (`+968 9627 2666` / `+968 7915 9463`) + Google Maps (Sinaw, Ash Sharqiyah, Oman)
+- JWT-protected Admin Panel (`public/admin.html`) for Enquiries, Services, Gallery, Testimonials, and Password Change
+- Static GitHub Pages fallback & `.github/workflows/pages.yml` deployment for `public/`
 
 ## Requirements
-Node.js 18+ recommended.
+Node.js 18+ (22.x configured).
 
-## Run
+## Run Full-Stack Locally
 ```bash
 npm install
 npm start
 ```
+Open:
+- Website: `http://localhost:3000`
+- Admin Panel: `http://localhost:3000/admin`
 
+## Default Admin
+- Username: `admin`
+- Password: `Admin@12345`
 
-## Assets
-Put the original `logo.jpg`, `img1.jpg`, `img2.jpg`, `img3.jpg`, and `img4.jpg` inside `public/assets/`.
+Change the default password using the Admin Panel after first login.
 
-The uploaded source used these image names and the original page contained the company contact number +968 9627 2666 and Sinaw, Ash Sharqiyah, Oman. The English version keeps those details.
-
-## Production
-Set a strong `JWT_SECRET` environment variable and use HTTPS. For a production deployment, consider PostgreSQL/MySQL, server-side rate limiting, email notifications, backups and stronger admin password management.
+## GitHub Pages Deployment
+- Recommended: In GitHub **Settings → Pages → Source**, select **GitHub Actions** (uses `.github/workflows/pages.yml` to publish `public/` cleanly).
+- Alternatively, if **Deploy from a branch** (`main` / `/(root)`) is enabled, root `index.html` automatically redirects to `public/index.html`.
